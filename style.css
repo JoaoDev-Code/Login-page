@@ -5,11 +5,77 @@
 }
 
 body {
-    background-color: #111;
+    background-image: url("https://i.pinimg.com/736x/a6/18/3b/a6183b6bd8e5ea91f1981ba0990c008e.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    min-height: 100vh;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    padding: 40px;
+    border-radius: 12px;
+    width: 350px;
+    text-align: center;
+}
+
+.container h1 {
+    margin-bottom: 10px;
+}
+
+.container p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+#mensagem {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background-color: #292929;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #8a5cf6;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #8a5cf6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #7138d4;
 }
