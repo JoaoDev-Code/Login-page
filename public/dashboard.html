@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Login-page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #111;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            background: #1c1c1c;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px #000;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #c1121f;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Bem-vindo!</h1>
+
+        <p id="usuario">Carregando usuário...</p>
+
+        <button id="sair">Sair da conta</button>
+
+        <div id="mensagem"></div>
+
+    </div>
+
+    <script>
+
+        const usuario = document.getElementById('usuario');
+        const botaoSair = document.getElementById('sair');
+        const mensagem = document.getElementById('mensagem');
+
+        // Verificar usuário conectado
+        fetch('/verificar-login')
+
+            .then(function(resposta) {
+                if (!resposta.ok) {
+                    window.location.href = '/';
+                    return;
+                }
+
+                return resposta.json();
+            })
+
+            .then(function(dados) {
+                if (dados) {
+                    usuario.textContent = 'Olá, ' + dados.usuario + '!';
+                }
+            });
+
+        // Fazer logout
+        botaoSair.addEventListener('click', function() {
+
+            fetch('/logout', {
+                method: 'POST'
+            })
+
+            .then(function(resposta) {
+                return resposta.json();
+            })
+
+            .then(function(dados) {
+                mensagem.textContent = dados.mensagem;
+
+                window.location.href = '/';
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
